@@ -1,17 +1,10 @@
 on:
   push:
+    branches: ["main"]
+  pull_request:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo check
-      - run: cargo test --no-fail-fast
-      - run: cargo clippy -- --deny warnings
-  miri:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustup component add --toolchain nightly miri
-      - run: cargo +nightly miri test
+  ci:
+    uses: A4-Tacks/mini-rs-lib-ci/.github/workflows/ci.yml@main
+    with:
+      miri: true
